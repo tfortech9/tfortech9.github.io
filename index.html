@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech — Portfolio</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #16161f;
+      --border: #2a2a3a;
+      --accent: #5b6ef5;
+      --accent2: #a78bfa;
+      --text: #e8e8f0;
+      --muted: #6b6b88;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent2);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 100px 24px 80px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(91,110,245,0.12);
+      border: 1px solid rgba(91,110,245,0.3);
+      color: var(--accent2);
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 28px;
+    }
+    .badge-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 30%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 40px;
+    }
+
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #6b7ef8; transform: translateY(-1px); }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent2); }
+
+    /* SECTIONS */
+    section { max-width: 1000px; margin: 0 auto; padding: 60px 24px; }
+    section:not(:last-child) { border-bottom: 1px solid var(--border); }
+
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    /* STACK */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .stack-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .stack-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .stack-icon { font-size: 28px; margin-bottom: 10px; }
+    .stack-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+    .stack-desc { font-size: 13px; color: var(--muted); }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .project-icon { font-size: 32px; }
+
+    .project-status {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+    .status-active { background: rgba(52,211,153,0.15); color: var(--green); }
+    .status-wip { background: rgba(251,191,36,0.15); color: var(--yellow); }
+
+    .project-name { font-size: 18px; font-weight: 700; }
+    .project-desc { font-size: 14px; color: var(--muted); flex: 1; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 12px;
+      background: rgba(91,110,245,0.12);
+      color: var(--accent2);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    /* AGENT ROSTER */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .agent-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .agent-card:hover { border-color: var(--accent2); transform: translateY(-2px); }
+
+    .agent-emoji { font-size: 30px; margin-bottom: 10px; }
+    .agent-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .agent-role { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .agent-model { font-size: 12px; color: var(--accent); background: rgba(91,110,245,0.1); display: inline-block; padding: 2px 8px; border-radius: 6px; }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .about-text { font-size: 16px; color: var(--muted); line-height: 1.8; }
+    .about-text strong { color: var(--text); }
+
+    .stat-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--accent2); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">tech2644</div>
+    <ul class="nav-links">
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a href="https://github.com/tech2644" class="btn btn-ghost" style="padding:8px 18px;font-size:13px;">
+      GitHub ↗
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Building in public — AI + FBA + Social
+    </div>
+    <h1>Building at the intersection of AI & business</h1>
+    <p class="hero-sub">
+      Entrepreneur running a multi-agent AI system on VPS, growing Amazon FBA (MODTECH), automating social media, and shipping software products.
+    </p>
+    <div class="cta-row">
+      <a href="https://github.com/tech2644" class="btn btn-primary">View GitHub →</a>
+      <a href="#projects" class="btn btn-ghost">See Projects</a>
+    </div>
+  </div>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="section-label">Infrastructure</div>
+    <h2>Tech Stack</h2>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="stack-icon">🤖</div>
+        <div class="stack-name">OpenClaw</div>
+        <div class="stack-desc">Multi-agent AI orchestration platform running on VPS</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🧠</div>
+        <div class="stack-name">Claude / Codex</div>
+        <div class="stack-desc">Anthropic + OpenAI models powering specialized agents</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🐧</div>
+        <div class="stack-name">Linux VPS</div>
+        <div class="stack-desc">Ubuntu 24.04 — always-on AI infrastructure</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">💬</div>
+        <div class="stack-name">Discord</div>
+        <div class="stack-desc">Command & control interface for the agent team</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🔧</div>
+        <div class="stack-name">Node.js</div>
+        <div class="stack-desc">v22 LTS powering the gateway runtime</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">☁️</div>
+        <div class="stack-name">Google Workspace</div>
+        <div class="stack-desc">Drive, Docs & Sheets integrated for content ops</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🎬</div>
+        <div class="stack-name">FFmpeg</div>
+        <div class="stack-desc">Video processing pipeline for social content clips</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🛒</div>
+        <div class="stack-name">Amazon FBA</div>
+        <div class="stack-desc">MODTECH — peptide pen product line on Amazon</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">Work</div>
+    <h2>Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">📦</div>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <div class="project-name">MODTECH FBA</div>
+        <div class="project-desc">Amazon FBA business selling peptide pens. Market research, listing optimization, and competitive intelligence driven by AI agents.</div>
+        <div class="tag-row">
+          <span class="tag">Amazon FBA</span>
+          <span class="tag">E-Commerce</span>
+          <span class="tag">AI Research</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🎬</div>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <div class="project-name">Tech Motivates</div>
+        <div class="project-desc">YouTube Shorts / TikTok content engine. AI-powered trend analysis, clip extraction, and automated content packaging for motivational content.</div>
+        <div class="tag-row">
+          <span class="tag">YouTube</span>
+          <span class="tag">TikTok</span>
+          <span class="tag">FFmpeg</span>
+          <span class="tag">Automation</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">💉</div>
+          <span class="project-status status-wip">In Progress</span>
+        </div>
+        <div class="project-name">Peptide Tracker</div>
+        <div class="project-desc">Web app for tracking peptide dosing schedules. Optimized, tested, and iterating toward a potential App Store release.</div>
+        <div class="tag-row">
+          <span class="tag">Web App</span>
+          <span class="tag">Health Tech</span>
+          <span class="tag">App Store</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">⚡</div>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <div class="project-name">Multi-Agent AI System</div>
+        <div class="project-desc">Custom VPS-hosted agent team (Roni, Robo, Star, Yoshi) orchestrated via OpenClaw. Each agent has specialized skills, memory, and channel bindings.</div>
+        <div class="tag-row">
+          <span class="tag">OpenClaw</span>
+          <span class="tag">AI Agents</span>
+          <span class="tag">Discord</span>
+          <span class="tag">VPS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🏢</div>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <div class="project-name">Mission Control</div>
+        <div class="project-desc">Custom-built dashboard for monitoring all agent activity, projects, and system status in one place.</div>
+        <div class="tag-row">
+          <span class="tag">Dashboard</span>
+          <span class="tag">HTML/CSS/JS</span>
+          <span class="tag">Internal Tool</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">📋</div>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <div class="project-name">Trend-to-Content SOP</div>
+        <div class="project-desc">Automated pipeline where Robo publishes daily trend pulses and Star converts them into ranked content packs for YouTube Shorts and TikTok.</div>
+        <div class="tag-row">
+          <span class="tag">Automation</span>
+          <span class="tag">Content Ops</span>
+          <span class="tag">Workflow</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AGENTS -->
+  <section id="agents">
+    <div class="section-label">AI Team</div>
+    <h2>Agent Roster</h2>
+    <div class="agents-grid">
+      <div class="agent-card">
+        <div class="agent-emoji">⚡</div>
+        <div class="agent-name">Roni</div>
+        <div class="agent-role">Orchestrator — day-to-day assistant, planning, cross-agent coordination</div>
+        <span class="agent-model">Claude Sonnet</span>
+      </div>
+      <div class="agent-card">
+        <div class="agent-emoji">🤖</div>
+        <div class="agent-name">Robo</div>
+        <div class="agent-role">Research — market analysis, competitor intelligence, trend monitoring</div>
+        <span class="agent-model">Claude Sonnet</span>
+      </div>
+      <div class="agent-card">
+        <div class="agent-emoji">⭐</div>
+        <div class="agent-name">Star</div>
+        <div class="agent-role">Content Creator — short-form strategy, clip editing, TikTok/YouTube Shorts</div>
+        <span class="agent-model">Claude Opus</span>
+      </div>
+      <div class="agent-card">
+        <div class="agent-emoji">🦖</div>
+        <div class="agent-name">Yoshi</div>
+        <div class="agent-role">Engineer — coding, software architecture, dashboards, app builds</div>
+        <span class="agent-model">Claude Opus</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">About</div>
+    <h2>About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm <strong>Tech</strong> — an entrepreneur building at the intersection of AI, e-commerce, and media.</p>
+        <br />
+        <p>I run a <strong>self-hosted multi-agent AI system</strong> on VPS using OpenClaw, where a team of specialized agents handles research, content, coding, and orchestration around the clock.</p>
+        <br />
+        <p>Currently focused on scaling <strong>MODTECH</strong> on Amazon FBA, growing <strong>Tech Motivates</strong> on YouTube and TikTok, and building software products that could ship to app stores.</p>
+        <br />
+        <p>I learn by building. Always iterating, always shipping.</p>
+      </div>
+      <div class="stat-box">
+        <div class="stat">
+          <div class="stat-num">4</div>
+          <div class="stat-label">AI Agents</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Active Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Always Building</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Iterations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built by Tech · <a href="https://github.com/tech2644">GitHub</a> · Powered by OpenClaw ⚡</p>
+  </footer>
+
+</body>
+</html>
